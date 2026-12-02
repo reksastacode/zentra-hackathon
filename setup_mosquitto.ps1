@@ -32,7 +32,7 @@ $candidates = $candidates | Select-Object -Unique
 $conf = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $conf) {
     Write-Err 'mosquitto.conf tidak ditemukan.'
-    Write-Host '    Install Mosquitto untuk Windows dari https://mosquitto.org/download/'
+    Write-Host '    Jalankan setup_prerequisites.bat, atau install Mosquitto dari https://mosquitto.org/download/'
     Write-Host '    Saat installer berjalan, pilih opsi pemasangan sebagai Windows service.'
     exit 1
 }
@@ -41,7 +41,7 @@ Write-Ok "Config: $conf"
 $service = Get-Service -Name 'mosquitto' -ErrorAction SilentlyContinue
 if (-not $service) {
     Write-Err "Service 'mosquitto' tidak ditemukan."
-    Write-Host '    Install ulang Mosquitto dan pilih pemasangan sebagai Windows service.'
+    Write-Host '    Jalankan setup_prerequisites.bat untuk mendaftarkan service.'
     exit 1
 }
 Write-Ok "Service: $($service.Status)"

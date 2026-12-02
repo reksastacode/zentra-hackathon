@@ -7,7 +7,7 @@ cd /d "%~dp0dashboard"
 py --version >nul 2>&1
 if errorlevel 1 (
     echo [X] Python launcher "py" tidak ditemukan.
-    echo     Install Python 3 dari https://www.python.org/downloads/
+    echo     Jalankan setup_prerequisites.bat, atau install dari https://www.python.org/downloads/
     echo     Centang "Add python.exe to PATH" saat instalasi.
     pause
     exit /b 1

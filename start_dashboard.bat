@@ -22,7 +22,7 @@ if errorlevel 1 (
 py --version >nul 2>&1
 if errorlevel 1 (
     echo [X] Python launcher "py" tidak ditemukan.
-    echo     Install Python 3 dari https://www.python.org/downloads/
+    echo     Jalankan setup_prerequisites.bat, atau install dari https://www.python.org/downloads/
     pause
     exit /b 1
 )
