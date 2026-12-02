@@ -7,10 +7,32 @@ echo ========================================================
 echo.
 
 :: Ensure Mosquitto service is running
-sc query mosquitto | find "RUNNING" >nul
+sc query mosquitto >nul 2>&1
 if errorlevel 1 (
-    echo [!] Service mosquitto belum berjalan. Menjalankan mosquitto...
-    net start mosquitto
+    echo [!] Service Mosquitto tidak ditemukan. Jalankan setup_mosquitto.bat.
+) else (
+    sc query mosquitto | find "RUNNING" >nul
+    if errorlevel 1 (
+        echo [!] Service Mosquitto belum berjalan. Menjalankan mosquitto...
+        net start mosquitto
+    )
+)
+
+:: Check Python and dashboard dependencies
+py --version >nul 2>&1
+if errorlevel 1 (
+    echo [X] Python launcher "py" tidak ditemukan.
+    echo     Install Python 3 dari https://www.python.org/downloads/
+    pause
+    exit /b 1
+)
+
+py -c "import fastapi, uvicorn, paho.mqtt" >nul 2>&1
+if errorlevel 1 (
+    echo [!] Dependensi dashboard belum terpasang.
+    echo     Jalankan setup_dashboard.bat terlebih dahulu.
+    pause
+    exit /b 1
 )
 
 :: Find active local IP (for ESP32 connection reference)

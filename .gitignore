@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dashboard runtime data
+dashboard/data/*.db
+dashboard/data/*.db-shm
+dashboard/data/*.db-wal
+dashboard/*.log
+
+# PlatformIO build artifacts
+.pio/
+firmware/*/.pio/
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,14 +1,19 @@
 // ZENTRA demo firmware configuration. Edit this file before flashing.
 #pragma once
 
-// --- WiFi (phone hotspot) ---
-#define ZENTRA_WIFI_SSID "B"
-#define ZENTRA_WIFI_PASS "123456789"
+// ============================================================
+// ISI SEBELUM FLASH. File ini ikut dibagikan, jadi jangan
+// menaruh kredensial asli di sini untuk repo publik.
+// ============================================================
+// Nama dan password hotspot yang dipakai ESP32.
+#define ZENTRA_WIFI_SSID "GANTI_SSID_HOTSPOT"
+#define ZENTRA_WIFI_PASS "GANTI_PASSWORD_HOTSPOT"
 
-// --- Laptop that runs Mosquitto + the dashboard ---
-// Find it with `ipconfig` on the laptop. Android hotspots usually use
-// 192.168.43.x, so the laptop is often 192.168.43.100.
-#define ZENTRA_MQTT_HOST "10.130.184.37"
+// IP PC yang menjalankan Mosquitto. Cek dengan `ipconfig`.
+// - Hotspot HP              : IP Wi-Fi PC, misalnya 192.168.43.100
+// - Windows Mobile Hotspot  : biasanya 192.168.137.1
+// - Router                  : IP LAN PC, misalnya 192.168.1.10
+#define ZENTRA_MQTT_HOST "GANTI_IP_PC"
 #define ZENTRA_MQTT_PORT 1883
 
 // --- Identity ---
