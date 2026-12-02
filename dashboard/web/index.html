@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ZENTRA — Smart Condition Monitoring</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M13 2L3 14h9l-1 8 10-12h-9l1-8z'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-status="UNKNOWN">
+  <aside id="sidebar" aria-label="Navigasi utama">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <img class="brand-logo" src="/logo-zentra.png" alt="ZENTRA">
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview" type="button" title="Overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" data-view="spindle" type="button" title="Spindle diagnostic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 4v3M12 17v3M4 12h3M17 12h3"></path>
+        </svg>
+        <span>Spindle diagnostic</span>
+      </button>
+      <button class="nav-item" data-view="registry" type="button" title="Device registry">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path>
+        </svg>
+        <span>Device registry</span>
+      </button>
+      <button class="nav-item" data-view="service" type="button" title="Service log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4.5a4 4 0 0 0-5.6 5.6L4 15v5h5l4.9-4.9a4 4 0 0 0 5.6-5.6l-2.8 2.8-2.9-2.9 2.7-2.9z"></path>
+        </svg>
+        <span>Service log</span>
+      </button>
+      <button class="nav-item" data-view="reports" type="button" title="Shift reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path>
+        </svg>
+        <span>Shift reports</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <i class="dot" id="broker-dot" aria-hidden="true"></i>
+      <span id="broker-label">Broker</span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="title-block">
+        <p class="kicker">ZENTRA / smart condition monitoring</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="conn-badge" id="conn-badge"><i aria-hidden="true"></i><span>MENGHUBUNGKAN</span></span>
+        <time id="clock" class="clock">-- : -- : -- WIB</time>
+        <button class="btn primary" id="add-machine-btn" type="button">+ Add Machine</button>
+      </div>
+    </header>
+
+    <section class="view" id="view-overview">
+      <div class="kpi-grid">
+        <article class="kpi">
+          <span class="kpi-label">Total machines</span>
+          <strong class="kpi-value" id="kpi-total">0</strong>
+          <small class="kpi-foot">unit terdaftar</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Normal</span>
+          <strong class="kpi-value ok" id="kpi-normal">0</strong>
+          <small class="kpi-foot">beroperasi aman</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Action required</span>
+          <strong class="kpi-value danger" id="kpi-action">0</strong>
+          <small class="kpi-foot">butuh intervensi</small>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Average spindle health</span>
+          <strong class="kpi-value" id="kpi-health">—</strong>
+          <small class="kpi-foot">indeks 0–100%</small>
+        </article>
+      </div>
+
+      <div class="fleet-head">
+        <div>
+          <p class="kicker">Prioritas otomatis</p>
+          <h2>Armada mesin</h2>
+        </div>
+        <p class="muted">Unit dengan anomali kritis tampil lebih dulu.</p>
+      </div>
+
+      <div class="fleet-grid" id="fleet-grid"></div>
+
+      <div class="empty panel hidden" id="overview-empty">
+        <span class="pulse" aria-hidden="true"></span>
+        <h2>Belum ada mesin</h2>
+        <p>Daftarkan mesin lewat tombol <strong>+ Add Machine</strong>, atau jalankan <code>start_replay.bat</code> untuk armada simulasi.</p>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-detail">
+      <div class="detail-head">
+        <button class="btn ghost" id="detail-back" type="button">← Kembali</button>
+        <div class="detail-title">
+          <p class="kicker" id="detail-kicker">Machine detail</p>
+          <h2 id="detail-name">—</h2>
+          <p class="muted" id="detail-sub">—</p>
+        </div>
+        <span class="chip" id="detail-status">—</span>
+      </div>
+
+      <div class="banner hidden" id="detail-banner">
+        <strong id="banner-title">—</strong>
+        <span id="banner-text">—</span>
+        <span class="chip danger" id="banner-sla">SLA &lt; 4 jam</span>
+      </div>
+
+      <div class="provisional hidden" id="detail-provisional">
+        <span class="provisional-icon" aria-hidden="true">!</span>
+        <p><strong>Baseline provisional.</strong> Belum dikalibrasi di mesin ini. Status belum bisa dipakai untuk keputusan maintenance.</p>
+      </div>
+
+      <div class="grid">
+        <article class="panel condition">
+          <header class="panel-head">
+            <div>
+              <p class="kicker">PCA anomaly score</p>
+              <h2>Kondisi spindle</h2>
+            </div>
+            <span class="chip" id="detail-status-chip">—</span>
+          </header>
+          <div class="condition-body">
+            <div class="gauge-wrap">
+              <canvas id="gauge" width="520" height="300" aria-hidden="true"></canvas>
+              <div class="gauge-center">
+                <span class="gauge-score" id="score">—</span>
+                <span class="gauge-unit">skor</span>
+                <span class="status-word" id="status-text">MENUNGGU</span>
+                <span class="gauge-overflow hidden" id="score-overflow">skor di luar skala</span>
+              </div>
+            </div>
+            <dl class="readouts">
+              <div><dt>Ambang alert</dt><dd id="thr-alert">—</dd></div>
+              <div><dt>Ambang danger</dt><dd id="thr-danger">—</dd></div>
+              <div><dt>Health index</dt><dd id="detail-health">—</dd></div>
+              <div><dt>Update terakhir</dt><dd id="last-update">—</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="panel radial-panel">
+          <header class="panel-head"><div><p class="kicker">Thermal</p><h2>Suhu</h2></div></header>
+          <div class="ring" id="ring-temp" style="--p:0;--c:#22c55e">
+            <div><strong id="ring-temp-value">—</strong><span>°C</span></div>
+          </div>
+          <p class="ring-note">Batas termal 45 °C</p>
+        </article>
+
+        <article class="panel radial-panel">
+          <header class="panel-head"><div><p class="kicker">Rear bearing</p><h2>Getaran N1</h2></div></header>
+          <div class="ring" id="ring-n1" style="--p:0;--c:#22c55e">
+            <div><strong id="ring-n1-value">—</strong><span>g</span></div>
+          </div>
+          <p class="ring-note">Resultan horizontal √(x²+y²)</p>
+        </article>
+
+        <article class="panel trend detail-chart-panel">
+          <header class="panel-head">
+            <div>
+              <p class="kicker">Agregat 1 menit · 24 jam</p>
+              <h2>Tren skor &amp; suhu</h2>
+            </div>
+            <span class="legend"><i class="x"></i>Skor <i class="t"></i>Suhu <i class="alert"></i>Alert <i class="danger"></i>Danger</span>
+          </header>
+          <div class="chart-box tall"><canvas id="detail-chart"></canvas></div>
+        </article>
+
+        <article class="panel scope">
+          <header class="panel-head">
+            <div>
+              <p class="kicker">Snapshot 512 sampel · 1 kHz</p>
+              <h2>Waveform getaran</h2>
+            </div>
+            <span class="chip ghost" id="wave-status">—</span>
+          </header>
+          <div class="scope-box"><canvas id="wave-canvas"></canvas></div>
+        </article>
+
+        <article class="panel table-panel detail-log">
+          <div class="table-head">
+            <h3>Log telemetri</h3>
+            <span class="muted" id="detail-log-note">—</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Waktu</th><th>Status</th><th>Skor</th><th>RMS X</th><th>RMS Y</th><th>RMS Z</th><th>Temp</th></tr>
+              </thead>
+              <tbody id="detail-log-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel prescription">
+          <header class="panel-head">
+            <div>
+              <p class="kicker">Preskripsi</p>
+              <h2>Rekomendasi tindakan</h2>
+            </div>
+            <span class="chip" id="diag-chip">—</span>
+          </header>
+          <p class="prescription-text" id="diag-text">Menunggu data telemetri.</p>
+          <p class="prescription-action" id="action-text">—</p>
+          <button class="btn" id="create-ticket-btn" type="button">Buat work order</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-spindle">
+      <div class="view-head">
+        <div>
+          <p class="kicker">Diagnostik kondisi</p>
+          <h2>Kondisi spindle</h2>
+          <p class="muted">Ringkasan getaran N1, skor PCA, dan suhu per unit.</p>
+        </div>
+      </div>
+      <div class="spindle-grid" id="spindle-grid"></div>
+    </section>
+
+    <section class="view hidden" id="view-registry">
+      <div class="view-head">
+        <div>
+          <p class="kicker">Inventaris</p>
+          <h2>Device registry</h2>
+          <p class="muted">Node sensor dan status konektivitas jaringan lokal.</p>
+        </div>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="registry-search" type="search" placeholder="Cari nama, device ID, atau IP" aria-label="Cari perangkat">
+        </label>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Machine</th><th>Device ID</th><th>IP address</th><th>Axis</th>
+                <th>Status</th><th>Last data</th><th>Firmware</th>
+              </tr>
+            </thead>
+            <tbody id="registry-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-service">
+      <div class="view-head">
+        <div>
+          <p class="kicker">Pemeliharaan preskriptif</p>
+          <h2>Service log</h2>
+          <p class="muted">Work order perbaikan dari anomali yang terdeteksi.</p>
+        </div>
+      </div>
+      <div class="service-grid">
+        <form class="panel ticket-form" id="ticket-form">
+          <h3>Work order baru</h3>
+          <label>Mesin
+            <select id="ticket-machine" required></select>
+          </label>
+          <label>Judul pekerjaan
+            <input id="ticket-title" type="text" required minlength="3" placeholder="Inspeksi bearing spindle">
+          </label>
+          <label>Prioritas
+            <select id="ticket-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </label>
+          <label>Teknisi
+            <input id="ticket-assignee" type="text" placeholder="Nama teknisi">
+          </label>
+          <label>Detail
+            <textarea id="ticket-detail" rows="3" placeholder="Catatan temuan awal"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Tugaskan teknisi</button>
+          <p class="export-error" id="ticket-error" role="alert"></p>
+        </form>
+        <div class="panel table-panel">
+          <div class="table-head"><h3>Daftar work order</h3><span class="muted" id="ticket-count">—</span></div>
+          <div class="table-wrap tall">
+            <table>
+              <thead>
+                <tr><th>Dibuat</th><th>Mesin</th><th>Pekerjaan</th><th>Prioritas</th><th>Teknisi</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="ticket-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-reports">
+      <div class="view-head">
+        <div>
+          <p class="kicker">Shift reports studio</p>
+          <h2>Laporan monitoring</h2>
+          <p class="muted">Pilih unit dan rentang waktu, lalu cetak A4 landscape atau unduh CSV.</p>
+        </div>
+      </div>
+
+      <form class="panel report-filters" id="report-form">
+        <label>Tanggal
+          <input type="date" id="report-date" required>
+        </label>
+        <label>Mulai
+          <input type="time" id="report-start" value="00:00" required>
+        </label>
+        <label>Selesai
+          <input type="time" id="report-end" value="23:59" required>
+        </label>
+        <button class="btn primary" type="submit">Lihat laporan</button>
+        <p class="export-error" id="report-error" role="alert"></p>
+      </form>
+
+      <div class="sel-bar">
+        <p><strong id="report-count">0</strong> mesin dipilih</p>
+        <div class="sel-actions">
+          <button class="btn ghost" id="report-select-all" type="button">Pilih semua</button>
+          <button class="btn ghost danger-text" id="report-clear" type="button">Batalkan semua</button>
+        </div>
+      </div>
+
+      <div class="machine-select-list" id="report-machines"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="add-machine-modal" role="dialog" aria-modal="true" aria-labelledby="add-machine-title">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2 id="add-machine-title">Add machine</h2>
+        <button class="icon-btn" data-close="add-machine-modal" type="button" aria-label="Tutup">✕</button>
+      </header>
+      <form id="add-machine-form" class="modal-body form-grid">
+        <label>Machine name
+          <input id="am-name" type="text" required placeholder="CNC Milling Joglo VF-500i">
+        </label>
+        <label>Device ID
+          <input id="am-id" type="text" required placeholder="MCH-005" pattern="[A-Za-z0-9._-]+">
+        </label>
+        <label>IP address
+          <input id="am-ip" type="text" placeholder="192.168.101.7">
+        </label>
+        <label>Axis type
+          <select id="am-axis"><option>3-Axis</option><option>5-Axis</option></select>
+        </label>
+        <label>Machine type
+          <select id="am-type"><option>CNC Turning</option><option>CNC Milling</option></select>
+        </label>
+        <p class="export-error" id="am-error" role="alert"></p>
+        <div class="modal-foot">
+          <button class="btn ghost" type="button" data-close="add-machine-modal">Batal</button>
+          <button class="btn primary" type="submit">Daftarkan mesin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="modal-card report-modal-card">
+      <header class="modal-head">
+        <h2 id="report-title">Pratinjau laporan</h2>
+        <div class="modal-actions">
+          <button class="btn ghost" id="report-csv" type="button">Unduh CSV</button>
+          <button class="btn primary" id="report-print" type="button">Cetak / Simpan PDF</button>
+          <button class="icon-btn" data-close="report-modal" type="button" aria-label="Tutup">✕</button>
+        </div>
+      </header>
+      <div class="modal-body report-scroll">
+        <div class="report-doc" id="report-doc">
+          <div class="report-kop">
+            <div>
+              <strong>ZENTRA × PT YPTI</strong>
+              <span>Smart Condition Monitoring Report</span>
+            </div>
+            <div class="report-meta">
+              <span id="report-meta-date">—</span>
+              <span id="report-meta-range">—</span>
+              <span id="report-meta-units">—</span>
+            </div>
+          </div>
+          <h3>Ringkasan kondisi</h3>
+          <table class="report-table">
+            <thead>
+              <tr><th>Mesin</th><th>Status</th><th>RMS (g)</th><th>Suhu (°C)</th><th>Health (%)</th><th>Diagnosa</th><th>Rekomendasi</th></tr>
+            </thead>
+            <tbody id="report-summary-body"></tbody>
+          </table>
+          <h3>Log telemetri</h3>
+          <div class="report-log-wrap">
+            <table class="report-table">
+              <thead>
+                <tr><th>Waktu</th><th>Mesin</th><th>Status</th><th>Skor</th><th>RMS X</th><th>RMS Y</th><th>RMS Z</th><th>Suhu</th></tr>
+              </thead>
+              <tbody id="report-log-body"></tbody>
+            </table>
+          </div>
+          <p class="report-foot">Dibuat otomatis oleh ZENTRA pada <span id="report-generated">—</span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZENTRA — Ruang kendali mesin</title>
+  <meta name="description" content="Status mesin, alarm, dan ringkasan shift dari node IoT lokal ZENTRA.">
+  <meta name="theme-color" content="#F2F0EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C1B18'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23FAF8F3'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-text">ZENTRA<span>Ruang kendali</span></span>
+      </div>
+      <nav class="tabs" aria-label="Tampilan">
+        <button type="button" class="tab" data-view="live" aria-current="page">Live</button>
+        <button type="button" class="tab" data-view="alarm">Alarm</button>
+        <button type="button" class="tab" data-view="shift">Shift</button>
+      </nav>
+      <div class="top-meta">
+        <span class="conn" id="conn"><span class="conn-dot" aria-hidden="true"></span><span id="conn-label">Menghubungkan</span></span>
+        <time class="clock" id="clock">--.--.--</time>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-live" aria-labelledby="live-title">
+      <div class="live-layout">
+        <aside class="fleet" aria-labelledby="fleet-title">
+          <div class="fleet-head">
+            <h2 id="fleet-title">Armada</h2>
+            <span class="fleet-count" id="fleet-count">—</span>
+          </div>
+          <div class="fleet-list" id="fleet-list"></div>
+          <p class="fleet-note" id="fleet-note">Memuat mesin…</p>
+        </aside>
+
+        <div class="focus">
+          <div class="focus-head">
+            <div class="focus-title">
+              <p class="eyebrow" id="machine-kind">Pilih mesin</p>
+              <h1 id="live-title">Live</h1>
+              <p class="machine-meta" id="machine-meta">Menunggu data armada</p>
+            </div>
+            <div class="focus-actions">
+              <span class="updated" id="updated">Belum ada data</span>
+              <button class="btn btn-ink" type="button" data-new-ticket>Buat tiket</button>
+            </div>
+          </div>
+
+          <section class="board" aria-label="Ringkasan mesin terpilih">
+            <div class="board-top">
+              <div class="cell cell-status is-unknown" id="cell-status">
+                <p class="label">Status mesin</p>
+                <p class="status-word" id="status-word">—</p>
+                <p class="cell-note" id="status-note">Menunggu data</p>
+              </div>
+              <div class="cell">
+                <p class="label">Getaran N1</p>
+                <p class="value"><span id="vib-n1">—</span><span class="unit">g</span></p>
+                <p class="cell-note" id="vib-note">—</p>
+                <div class="ruler" id="score-ruler" aria-hidden="true">
+                  <span class="ruler-zone ruler-alert" id="ruler-alert"></span>
+                  <span class="ruler-zone ruler-danger" id="ruler-danger"></span>
+                  <span class="ruler-marker" id="ruler-marker"></span>
+                </div>
+                <p class="ruler-note" id="score-note">Skor anomali —</p>
+              </div>
+              <div class="cell">
+                <p class="label">Suhu spindle</p>
+                <p class="value"><span id="temp-value">—</span><span class="unit">°C</span></p>
+                <p class="cell-note" id="temp-note">—</p>
+                <div class="spark" id="temp-spark" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="wave">
+              <div class="wave-head">
+                <div>
+                  <p class="label">Getaran 3 sumbu</p>
+                  <p class="wave-meta" id="wave-meta">Menunggu sampel</p>
+                </div>
+                <div class="legend" aria-hidden="true">
+                  <span><i class="lx"></i>X</span>
+                  <span><i class="ly"></i>Y</span>
+                  <span><i class="lz"></i>Z</span>
+                </div>
+              </div>
+              <div class="wave-plot">
+                <canvas id="wave-canvas" role="img" aria-label="Waveform getaran tiga sumbu" hidden></canvas>
+                <p class="wave-empty" id="wave-empty">Belum ada sampel getaran. Sensor ADXL345 belum mengirim waveform.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="lower">
+            <section class="panel" aria-labelledby="diag-title">
+              <h2 class="panel-title" id="diag-title">Diagnosis</h2>
+              <p class="diag-copy" id="diag-copy">Pilih mesin untuk melihat diagnosis.</p>
+              <p class="diag-action" id="diag-action">—</p>
+              <ul class="facts" id="facts"></ul>
+            </section>
+
+            <section class="panel" aria-labelledby="recent-title">
+              <div class="panel-head">
+                <h2 class="panel-title" id="recent-title">Transisi terakhir</h2>
+                <button class="link-btn" type="button" id="see-events">Lihat semua</button>
+              </div>
+              <div class="event-mini" id="event-mini">
+                <p class="empty">Belum ada transisi.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-alarm" aria-labelledby="alarm-title" hidden>
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Kondisi &amp; riwayat</p>
+          <h1 id="alarm-title">Alarm &amp; kejadian</h1>
+          <p class="view-sub">Kondisi yang perlu perhatian sekarang, plus perubahan status yang tercatat dari telemetri 24 jam terakhir.</p>
+        </div>
+        <div class="alarm-tally" id="alarm-tally"></div>
+      </div>
+
+      <div class="alarm-layout">
+        <section class="panel alarm-panel" aria-labelledby="active-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="active-title">Kondisi aktif</h2>
+            <span class="panel-count" id="active-count">—</span>
+          </div>
+          <div id="active-list" class="active-list">
+            <p class="empty">Memuat kondisi…</p>
+          </div>
+        </section>
+
+        <section class="panel events-panel" aria-labelledby="events-title">
+          <div class="panel-head events-head">
+            <h2 class="panel-title" id="events-title">Riwayat transisi</h2>
+            <div class="filters" id="event-filters" role="group" aria-label="Saring riwayat">
+              <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="chip" data-filter="alarm" aria-pressed="false">Alarm</button>
+              <button type="button" class="chip" data-filter="recovery" aria-pressed="false">Pemulihan</button>
+              <button type="button" class="chip" data-filter="data" aria-pressed="false">Data</button>
+            </div>
+          </div>
+          <div class="events-list" id="events-list">
+            <p class="empty">Memuat riwayat…</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-shift" aria-labelledby="shift-title" hidden>
+      <div class="print-only print-head">
+        <div>
+          <p class="print-brand">ZENTRA · Ringkasan shift</p>
+          <p class="print-window" id="print-window">8 jam terakhir</p>
+        </div>
+        <p class="print-generated" id="print-generated"></p>
+      </div>
+
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Ringkasan operasi</p>
+          <h1 id="shift-title">Shift</h1>
+          <p class="view-sub" id="shift-window">8 jam terakhir</p>
+        </div>
+        <div class="view-actions">
+          <button class="btn btn-quiet" type="button" id="shift-export">Ekspor ringkasan CSV</button>
+          <button class="btn btn-quiet" type="button" id="shift-print">Cetak</button>
+          <button class="btn btn-ink" type="button" data-new-ticket>Buat tiket</button>
+        </div>
+      </div>
+
+      <div class="summary" id="shift-summary"></div>
+
+      <section class="panel" aria-labelledby="shift-table-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="shift-table-title">Kinerja per mesin</h2>
+          <p class="panel-note">Menit ALERT/DANGER dihitung dari sampel telemetri, bukan dari pencacah produksi.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="shift-table">
+            <caption class="sr-only">Ringkasan 8 jam terakhir per mesin</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mesin</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="num">Sampel</th>
+                <th scope="col" class="num">ALERT (mnt)</th>
+                <th scope="col" class="num">DANGER (mnt)</th>
+                <th scope="col" class="num">Suhu rata-rata</th>
+                <th scope="col" class="num">Suhu maks</th>
+                <th scope="col" class="num">Skor rata-rata</th>
+                <th scope="col" class="col-export">Ekspor</th>
+              </tr>
+            </thead>
+            <tbody id="shift-rows">
+              <tr><td colspan="9" class="empty">Memuat ringkasan…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="shift-lower">
+        <section class="panel oee" aria-labelledby="oee-title">
+          <h2 class="panel-title" id="oee-title">OEE belum tersedia</h2>
+          <p>OEE butuh pencacah produksi: jumlah part, jumlah reject, dan waktu siklus. Getaran serta suhu tidak bisa menggantikannya, jadi angka OEE tidak ditampilkan di sini.</p>
+          <p class="oee-note">Yang bisa dipantau sekarang: ketersediaan telemetri, status getaran, dan suhu spindle.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="tickets-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="tickets-title">Tiket servis</h2>
+            <button class="link-btn" type="button" data-new-ticket>Tiket baru</button>
+          </div>
+          <div class="tickets" id="ticket-open-list">
+            <p class="empty">Memuat tiket…</p>
+          </div>
+          <details class="closed-wrap" id="closed-wrap" hidden>
+            <summary id="closed-summary">Tiket selesai</summary>
+            <div id="ticket-closed-list"></div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>ZENTRA · data telemetri disimpan lokal di dashboard ini</span>
+    <span>Ambang dan diagnosis masih prototipe.</span>
+  </footer>
+
+  <dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title">
+    <form class="dialog-body" id="ticket-form">
+      <div class="dialog-head">
+        <div>
+          <h2 id="ticket-dialog-title">Buat tiket servis</h2>
+          <p class="dialog-sub">Tiket dicatat di database lokal dan muncul di ringkasan shift.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Tutup formulir">×</button>
+      </div>
+
+      <div class="field">
+        <label for="tk-machine">Mesin</label>
+        <select id="tk-machine" name="machine" required></select>
+      </div>
+      <div class="field">
+        <label for="tk-title">Judul</label>
+        <input id="tk-title" name="title" type="text" required minlength="3" maxlength="200" autocomplete="off" placeholder="Contoh: getaran kasar saat putaran tinggi">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="tk-priority">Prioritas</label>
+          <select id="tk-priority" name="priority">
+            <option value="medium">Sedang</option>
+            <option value="high">Tinggi</option>
+            <option value="low">Rendah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tk-assignee">Penanggung jawab <span class="optional">(opsional)</span></label>
+          <input id="tk-assignee" name="assignee" type="text" maxlength="80" autocomplete="off" placeholder="Nama teknisi">
+        </div>
+      </div>
+      <div class="field">
+        <label for="tk-detail">Detail <span class="optional">(opsional)</span></label>
+        <textarea id="tk-detail" name="detail" rows="4" maxlength="2000" placeholder="Gejala, langkah yang sudah dicoba, atau instruksi akses."></textarea>
+      </div>
+
+      <p class="form-error" id="tk-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-quiet" type="button" data-close-dialog>Batal</button>
+        <button class="btn btn-ink" type="submit" id="tk-submit">Buat tiket</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

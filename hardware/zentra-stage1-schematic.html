@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ZENTRA Stage 1 Schematic</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  html, body { margin: 0; padding: 0; width: 297mm; height: 210mm; }
+  svg { display: block; width: 297mm; height: 210mm; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<rect x="0" y="0" width="297" height="210" fill="#FFFFFF"/>
+<rect x="5.00" y="5.00" width="287.00" height="200.00" rx="0.00" fill="none" stroke="#CBD5E1" stroke-width="0.50"/>
+<text x="10.00" y="14.00" font-size="5.00" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">ZENTRA &#x2014; Stage 1 Prototype Wiring Schematic</text>
+<text x="10.00" y="21.00" font-size="2.45" text-anchor="start" fill="#475569" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">ESP32-S3 N16R8  &#x2022;  ADXL345 I2C  &#x2022;  MAX31865 + PT100 3-wire  &#x2022;  4-core shielded cable</text>
+<text x="10.00" y="26.00" font-size="1.80" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Merah = daya  &#x2022;  hitam = GND  &#x2022;  biru = I2C/SPI  &#x2022;  ungu = CS  &#x2022;  kuning = LED (opsional)</text>
+<rect x="192.00" y="8.00" width="97.00" height="16.00" rx="1.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.30"/>
+<text x="196.00" y="14.00" font-size="3.20" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">ZENTRA Stage 1</text>
+<text x="196.00" y="19.50" font-size="2.10" text-anchor="start" fill="#475569" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Wiring Schematic  &#x2022;  Rev 1.3  &#x2022;  2026-11-27</text>
+<text x="283.00" y="19.50" font-size="2.10" text-anchor="end" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Sheet 1/1</text>
+<rect x="8.00" y="28.00" width="88.00" height="150.00" rx="1.50" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.35"/>
+<rect x="100.00" y="28.00" width="88.00" height="150.00" rx="1.50" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.35"/>
+<rect x="192.00" y="28.00" width="97.00" height="176.00" rx="1.50" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.35"/>
+<text x="14.00" y="38.00" font-size="3.00" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">ESP32-S3 DevKitC-1 N16R8</text>
+<text x="14.00" y="44.00" font-size="1.95" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Semua pin yang dipakai ada di header J1 (baris atas)</text>
+<rect x="12.00" y="48.00" width="80.00" height="6.50" rx="0.50" fill="#E2E8F0" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="52.60" font-size="2.20" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Pin J1</text>
+<text x="37.00" y="52.60" font-size="2.20" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">GPIO</text>
+<text x="59.00" y="52.60" font-size="2.20" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Net</text>
+<rect x="12.00" y="54.80" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="60.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">1,2</text>
+<text x="37.00" y="60.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">3V3</text>
+<text x="59.00" y="60.00" font-size="2.25" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="12.00" y1="62.20" x2="92.00" y2="62.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="68.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">4</text>
+<text x="37.00" y="68.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO4</text>
+<text x="59.00" y="68.40" font-size="2.25" text-anchor="start" fill="#D97706" font-weight="bold" font-family="Consolas, monospace">LED_G</text>
+<line x1="12.00" y1="70.60" x2="92.00" y2="70.60" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<rect x="12.00" y="71.60" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="76.80" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">5</text>
+<text x="37.00" y="76.80" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO5</text>
+<text x="59.00" y="76.80" font-size="2.25" text-anchor="start" fill="#D97706" font-weight="bold" font-family="Consolas, monospace">LED_Y</text>
+<line x1="12.00" y1="79.00" x2="92.00" y2="79.00" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="85.20" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">6</text>
+<text x="37.00" y="85.20" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO6</text>
+<text x="59.00" y="85.20" font-size="2.25" text-anchor="start" fill="#D97706" font-weight="bold" font-family="Consolas, monospace">LED_R</text>
+<line x1="12.00" y1="87.40" x2="92.00" y2="87.40" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<rect x="12.00" y="88.40" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="93.60" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">9</text>
+<text x="37.00" y="93.60" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO9</text>
+<text x="59.00" y="93.60" font-size="2.25" text-anchor="start" fill="#7C3AED" font-weight="bold" font-family="Consolas, monospace">CS_MAX</text>
+<line x1="12.00" y1="95.80" x2="92.00" y2="95.80" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="102.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">10</text>
+<text x="37.00" y="102.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO10</text>
+<text x="59.00" y="102.00" font-size="2.25" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SDA</text>
+<line x1="12.00" y1="104.20" x2="92.00" y2="104.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<rect x="12.00" y="105.20" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="110.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">11</text>
+<text x="37.00" y="110.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO11</text>
+<text x="59.00" y="110.40" font-size="2.25" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">MOSI_MAX</text>
+<line x1="12.00" y1="112.60" x2="92.00" y2="112.60" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="118.80" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">12</text>
+<text x="37.00" y="118.80" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO12</text>
+<text x="59.00" y="118.80" font-size="2.25" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SCK_MAX</text>
+<line x1="12.00" y1="121.00" x2="92.00" y2="121.00" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<rect x="12.00" y="122.00" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="127.20" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">13</text>
+<text x="37.00" y="127.20" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO13</text>
+<text x="59.00" y="127.20" font-size="2.25" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">MISO_MAX</text>
+<line x1="12.00" y1="129.40" x2="92.00" y2="129.40" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="135.60" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">14</text>
+<text x="37.00" y="135.60" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GPIO14</text>
+<text x="59.00" y="135.60" font-size="2.25" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SCL</text>
+<line x1="12.00" y1="137.80" x2="92.00" y2="137.80" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<rect x="12.00" y="138.80" width="80.00" height="8.40" rx="0.00" fill="#FFFFFF" stroke="none" stroke-width="0.35"/>
+<text x="15.00" y="144.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">21</text>
+<text x="37.00" y="144.00" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">5V</text>
+<text x="59.00" y="144.00" font-size="2.25" text-anchor="start" fill="#64748B" font-weight="bold" font-family="Consolas, monospace">NC</text>
+<line x1="12.00" y1="146.20" x2="92.00" y2="146.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="15.00" y="152.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">22</text>
+<text x="37.00" y="152.40" font-size="2.25" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GND</text>
+<text x="59.00" y="152.40" font-size="2.25" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<line x1="12.00" y1="154.60" x2="92.00" y2="154.60" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="14.00" y="162.00" font-size="1.60" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">J1 = baris atas; pin 1 di kanan (jauh dari USB-C).</text>
+<text x="14.00" y="166.00" font-size="1.60" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">J3 = baris bawah &#x2014; tidak dipakai di desain ini.</text>
+<text x="14.00" y="170.00" font-size="1.60" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">GPIO10/14 = I2C. GPIO9/11/12/13 = MAX31865.</text>
+<text x="14.00" y="174.00" font-size="1.60" text-anchor="start" fill="#DC2626" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Pin 5V (21) tidak dipakai &#x2014; board 5V lemah.</text>
+<text x="106.00" y="38.00" font-size="3.00" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Jaringan I2C &amp; Decoupling</text>
+<text x="106.00" y="44.00" font-size="2.00" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Pull-up 2&#xD7; 1 k&#x3A9; seri = 2 k&#x3A9; per jalur</text>
+<text x="104.00" y="54.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="126.00" y1="54.00" x2="132.00" y2="54.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="132.00" y="52.50" width="8.00" height="3.00" rx="0.50" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.40"/>
+<line x1="140.00" y1="54.00" x2="146.00" y2="54.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="54.90" font-size="2.10" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SDA</text>
+<text x="136.00" y="51.20" font-size="1.85" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">R1 2&#xD7;1k</text>
+<text x="104.00" y="63.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="126.00" y1="63.00" x2="132.00" y2="63.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="132.00" y="61.50" width="8.00" height="3.00" rx="0.50" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.40"/>
+<line x1="140.00" y1="63.00" x2="146.00" y2="63.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="63.90" font-size="2.10" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SCL</text>
+<text x="136.00" y="60.20" font-size="1.85" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">R2 2&#xD7;1k</text>
+<text x="106.00" y="69.00" font-size="1.55" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">R1/R2 = dua 1 k&#x3A9; seri; total eksternal 2 k&#x3A9; per jalur.</text>
+<line x1="102.00" y1="73.00" x2="186.00" y2="73.00" stroke="#CBD5E1" stroke-width="0.35" stroke-linecap="round"/>
+<text x="106.00" y="80.00" font-size="2.60" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Kapasitor Decoupling</text>
+<text x="104.00" y="88.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="126.00" y1="88.00" x2="132.00" y2="88.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="85.50" x2="132.00" y2="90.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<path d="M 135 85.5 Q 137.5 88 135 90.5" fill="none" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130.20" y="86.80" font-size="2.20" text-anchor="middle" fill="#DC2626" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">+</text>
+<line x1="135.00" y1="88.00" x2="146.00" y2="88.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="88.90" font-size="2.10" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<text x="136.00" y="85.20" font-size="1.80" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">C1 100&#xB5;F/25V</text>
+<text x="104.00" y="97.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="126.00" y1="97.00" x2="132.00" y2="97.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="94.50" x2="132.00" y2="99.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="94.50" x2="135.00" y2="99.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="97.00" x2="146.00" y2="97.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="97.90" font-size="2.10" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<text x="136.00" y="94.20" font-size="1.80" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">C2 100nF</text>
+<text x="104.00" y="106.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">MAX_3V3</text>
+<line x1="126.00" y1="106.00" x2="132.00" y2="106.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="103.50" x2="132.00" y2="108.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="103.50" x2="135.00" y2="108.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="106.00" x2="146.00" y2="106.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="106.90" font-size="2.10" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<text x="136.00" y="103.20" font-size="1.80" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">C4 100nF</text>
+<text x="104.00" y="115.90" font-size="2.10" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">ADXL_VCC</text>
+<line x1="126.00" y1="115.00" x2="132.00" y2="115.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="112.50" x2="132.00" y2="117.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="112.50" x2="135.00" y2="117.50" stroke="#1D4ED8" stroke-width="0.60" stroke-linecap="round"/>
+<line x1="135.00" y1="115.00" x2="146.00" y2="115.00" stroke="#1D4ED8" stroke-width="0.35" stroke-linecap="round"/>
+<text x="148.00" y="115.90" font-size="2.10" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<text x="136.00" y="112.20" font-size="1.80" text-anchor="middle" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">C3 100nF (remote)</text>
+<text x="106.00" y="121.00" font-size="1.55" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">C1/C2 dekat 3V3 ESP32; C4 dekat MAX; C3 di sensor.</text>
+<line x1="102.00" y1="125.00" x2="186.00" y2="125.00" stroke="#CBD5E1" stroke-width="0.35" stroke-linecap="round"/>
+<text x="106.00" y="132.00" font-size="2.60" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Catatan I2C</text>
+<text x="106.00" y="138.00" font-size="1.55" text-anchor="start" fill="#334155" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Pull-up total: 2 k&#x3A9; eksternal &#x2225; 19 k&#x3A9; onboard &#x2248; 1,8 k&#x3A9;.</text>
+<text x="106.00" y="142.40" font-size="1.55" text-anchor="start" fill="#334155" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Aman untuk 100&#x2013;400 kHz; kabel 4-core 1&#x2013;2 m.</text>
+<text x="106.00" y="146.80" font-size="1.55" text-anchor="start" fill="#334155" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; ADXL CS&#x2192;3V3, SDO&#x2192;GND &#x2192; alamat 0x53.</text>
+<text x="106.00" y="151.20" font-size="1.55" text-anchor="start" fill="#334155" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; INT1/INT2 tidak dipakai.</text>
+<text x="106.00" y="155.60" font-size="1.55" text-anchor="start" fill="#334155" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Tidak ada resistor seri 47 &#x3A9; di jalur I2C.</text>
+<rect x="104.00" y="160.00" width="82.00" height="12.00" rx="0.80" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.30"/>
+<text x="107.00" y="164.50" font-size="1.55" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">SPI MAX31865: Mode 1, 1 MHz.</text>
+<text x="107.00" y="168.80" font-size="1.55" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">I2C ADXL345: 400 kHz (mulai dari 100 kHz).</text>
+<text x="198.00" y="38.00" font-size="3.00" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Sensor &amp; Output</text>
+<rect x="198.00" y="44.00" width="85.00" height="62.00" rx="1.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.35"/>
+<text x="202.00" y="50.00" font-size="2.80" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">ADXL345 (remote)</text>
+<text x="202.00" y="54.00" font-size="1.70" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">terminal J2 1&#xD7;4 &#x2022; kabel 4-core shielded 1&#x2013;2 m</text>
+<rect x="200.00" y="57.00" width="81.00" height="5.50" rx="0.30" fill="#E2E8F0" stroke="none" stroke-width="0.35"/>
+<text x="202.00" y="60.90" font-size="2.00" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">J2</text>
+<text x="214.00" y="60.90" font-size="2.00" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Sinyal</text>
+<text x="246.00" y="60.90" font-size="2.00" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Net</text>
+<text x="202.00" y="66.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">1</text>
+<text x="214.00" y="66.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">VCC</text>
+<text x="246.00" y="66.50" font-size="1.95" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">ADXL_VCC</text>
+<line x1="200.00" y1="68.20" x2="281.00" y2="68.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="71.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">2</text>
+<text x="214.00" y="71.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GND</text>
+<text x="246.00" y="71.50" font-size="1.95" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<line x1="200.00" y1="73.20" x2="281.00" y2="73.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="76.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">3</text>
+<text x="214.00" y="76.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">SDA</text>
+<text x="246.00" y="76.50" font-size="1.95" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SDA</text>
+<line x1="200.00" y1="78.20" x2="281.00" y2="78.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="81.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">4</text>
+<text x="214.00" y="81.50" font-size="1.95" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">SCL</text>
+<text x="246.00" y="81.50" font-size="1.95" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SCL</text>
+<line x1="200.00" y1="83.20" x2="281.00" y2="83.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="198.00" y="90.00" font-size="1.42" text-anchor="start" fill="#7C3AED" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Di sensor box: CS&#x2192;3V3, SDO&#x2192;GND (0x53), INT1/INT2 NC.</text>
+<text x="198.00" y="94.00" font-size="1.42" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">C3 100nF langsung di VCC&#x2013;GND modul.</text>
+<text x="198.00" y="98.00" font-size="1.42" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Shield: dibumikan hanya di box utama (J2 pin 2);</text>
+<text x="198.00" y="102.00" font-size="1.42" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">di sensor box shield dipotong dan diisolasi.</text>
+<rect x="198.00" y="110.00" width="85.00" height="62.00" rx="1.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.35"/>
+<text x="202.00" y="116.00" font-size="2.80" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">MAX31865 (on-board)</text>
+<text x="202.00" y="120.00" font-size="1.80" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">3V3 = input 3,3 V  &#x2022;  VIN = NC</text>
+<text x="202.00" y="123.20" font-size="1.40" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Header: VIN &#xB7; 3V3 &#xB7; GND &#xB7; CLK &#xB7; SDO &#xB7; SDI &#xB7; CS &#xB7; RDY</text>
+<rect x="200.00" y="125.50" width="81.00" height="5.50" rx="0.30" fill="#E2E8F0" stroke="none" stroke-width="0.35"/>
+<text x="202.00" y="129.40" font-size="2.00" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Pin</text>
+<text x="230.00" y="129.40" font-size="2.00" text-anchor="start" fill="#334155" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Net</text>
+<text x="202.00" y="135.00" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">VIN</text>
+<text x="230.00" y="135.00" font-size="1.90" text-anchor="start" fill="#64748B" font-weight="bold" font-family="Consolas, monospace">NC</text>
+<line x1="200.00" y1="136.60" x2="281.00" y2="136.60" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="139.40" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">3V3</text>
+<text x="230.00" y="139.40" font-size="1.90" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Consolas, monospace">+3V3</text>
+<line x1="200.00" y1="141.00" x2="281.00" y2="141.00" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="143.80" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">GND</text>
+<text x="230.00" y="143.80" font-size="1.90" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">GND</text>
+<line x1="200.00" y1="145.40" x2="281.00" y2="145.40" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="148.20" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">CLK</text>
+<text x="230.00" y="148.20" font-size="1.90" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">SCK_MAX</text>
+<line x1="200.00" y1="149.80" x2="281.00" y2="149.80" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="152.60" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">SDO</text>
+<text x="230.00" y="152.60" font-size="1.90" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">MISO_MAX</text>
+<line x1="200.00" y1="154.20" x2="281.00" y2="154.20" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="157.00" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">SDI</text>
+<text x="230.00" y="157.00" font-size="1.90" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Consolas, monospace">MOSI_MAX</text>
+<line x1="200.00" y1="158.60" x2="281.00" y2="158.60" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="161.40" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">CS</text>
+<text x="230.00" y="161.40" font-size="1.90" text-anchor="start" fill="#7C3AED" font-weight="bold" font-family="Consolas, monospace">CS_MAX</text>
+<line x1="200.00" y1="163.00" x2="281.00" y2="163.00" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="165.80" font-size="1.90" text-anchor="start" fill="#334155" font-weight="normal" font-family="Consolas, monospace">RDY</text>
+<text x="230.00" y="165.80" font-size="1.90" text-anchor="start" fill="#64748B" font-weight="bold" font-family="Consolas, monospace">NC (opt)</text>
+<line x1="200.00" y1="167.40" x2="281.00" y2="167.40" stroke="#E2E8F0" stroke-width="0.20" stroke-linecap="round"/>
+<text x="202.00" y="170.20" font-size="1.45" text-anchor="start" fill="#831843" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">RREF 130 &#x3A9; (cek marking 1300) &#x2022; filter 50 Hz.</text>
+<rect x="198.00" y="176.00" width="85.00" height="28.00" rx="1.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.35"/>
+<text x="202.00" y="180.80" font-size="2.60" text-anchor="start" fill="#0F172A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">PT100 3-wire</text>
+<text x="202.00" y="184.00" font-size="1.32" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">2 merah (ujung sama) + 1 biru (ujung lain)</text>
+<rect x="208.50" y="186.00" width="4.00" height="8.00" rx="0.50" fill="#FFFFFF" stroke="#111827" stroke-width="0.40"/>
+<text x="206.20" y="190.00" font-size="1.30" text-anchor="middle" fill="#64748B" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 206.2 190.0)">PT100</text>
+<circle cx="210.50" cy="186.00" r="0.55" fill="#DC2626" stroke="#DC2626" stroke-width="0.20"/>
+<line x1="210.50" y1="186.00" x2="210.50" y2="185.00" stroke="#DC2626" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="210.50" y1="185.00" x2="222.20" y2="185.00" stroke="#DC2626" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="210.50" y1="186.00" x2="216.50" y2="186.00" stroke="#DC2626" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="216.50" y1="186.00" x2="216.50" y2="188.50" stroke="#DC2626" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="216.50" y1="188.50" x2="222.20" y2="188.50" stroke="#DC2626" stroke-width="0.40" stroke-linecap="round"/>
+<circle cx="210.50" cy="194.00" r="0.55" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.20"/>
+<line x1="210.50" y1="194.00" x2="218.50" y2="194.00" stroke="#1D4ED8" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="218.50" y1="194.00" x2="218.50" y2="192.00" stroke="#1D4ED8" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="218.50" y1="192.00" x2="222.20" y2="192.00" stroke="#1D4ED8" stroke-width="0.40" stroke-linecap="round"/>
+<circle cx="224.00" cy="185.00" r="1.00" fill="#FFFFFF" stroke="#111827" stroke-width="0.35"/>
+<circle cx="224.00" cy="188.50" r="1.00" fill="#FFFFFF" stroke="#111827" stroke-width="0.35"/>
+<circle cx="224.00" cy="192.00" r="1.00" fill="#FFFFFF" stroke="#111827" stroke-width="0.35"/>
+<circle cx="224.00" cy="195.50" r="1.00" fill="#FFFFFF" stroke="#111827" stroke-width="0.35"/>
+<line x1="225.10" y1="192.00" x2="226.80" y2="192.00" stroke="#111827" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="226.80" y1="192.00" x2="226.80" y2="195.50" stroke="#111827" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="226.80" y1="195.50" x2="225.10" y2="195.50" stroke="#111827" stroke-width="0.35" stroke-linecap="round"/>
+<text x="228.00" y="185.80" font-size="1.70" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">F+</text>
+<text x="239.00" y="185.80" font-size="1.35" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">merah 1</text>
+<text x="228.00" y="189.30" font-size="1.70" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">RTD+</text>
+<text x="239.00" y="189.30" font-size="1.35" text-anchor="start" fill="#DC2626" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">merah 2</text>
+<text x="228.00" y="192.80" font-size="1.70" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">RTD-</text>
+<text x="239.00" y="192.80" font-size="1.35" text-anchor="start" fill="#1D4ED8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">biru</text>
+<text x="228.00" y="196.30" font-size="1.70" text-anchor="start" fill="#111827" font-weight="bold" font-family="Consolas, monospace">F-</text>
+<text x="239.00" y="196.30" font-size="1.35" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">jumper ke RTD-</text>
+<text x="202.00" y="199.60" font-size="1.12" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">2 merah = ujung sama (0&#x2013;2 &#x3A9;) &#x2192; F+ &amp; RTD+; biru = ujung lain &#x2192; RTD-.</text>
+<text x="202.00" y="202.00" font-size="1.12" text-anchor="start" fill="#64748B" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Jumper RTD-&#x2013;F-; set modul + firmware ke mode 3-wire.</text>
+<rect x="8.00" y="182.00" width="87.00" height="20.00" rx="1.00" fill="#FFF7ED" stroke="#FDBA74" stroke-width="0.35"/>
+<text x="12.00" y="186.80" font-size="2.50" text-anchor="start" fill="#9A3412" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">CATATAN PENTING</text>
+<text x="12.00" y="190.70" font-size="1.55" text-anchor="start" fill="#7C2D12" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; MAX: 3V3 = input 3,3 V; VIN = NC.</text>
+<text x="12.00" y="194.30" font-size="1.55" text-anchor="start" fill="#7C2D12" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; ADXL: CS&#x2192;3V3; SDO&#x2192;GND (0x53).</text>
+<text x="12.00" y="197.90" font-size="1.55" text-anchor="start" fill="#7C2D12" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; I2C: 2 k&#x3A9; &#x2225; 19 k&#x3A9; &#x2248; 1,8 k&#x3A9;.</text>
+<text x="12.00" y="201.50" font-size="1.55" text-anchor="start" fill="#7C2D12" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Daya: USB-C saja; pin 5V tidak dipakai.</text>
+<rect x="100.00" y="182.00" width="88.00" height="20.00" rx="1.00" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.35"/>
+<text x="104.00" y="186.80" font-size="2.30" text-anchor="start" fill="#1E3A8A" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">KABEL SENSOR &amp; SHIELD</text>
+<text x="104.00" y="190.70" font-size="1.45" text-anchor="start" fill="#1E40AF" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; 4-core shielded, 1&#x2013;2 m, masuk lewat gland PG7.</text>
+<text x="104.00" y="194.30" font-size="1.45" text-anchor="start" fill="#1E40AF" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Drain/shield dibumikan hanya di box utama.</text>
+<text x="104.00" y="197.90" font-size="1.45" text-anchor="start" fill="#1E40AF" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; Di sensor box: shield dipotong, tidak dibumikan.</text>
+<text x="104.00" y="201.50" font-size="1.45" text-anchor="start" fill="#1E40AF" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">&#x2022; J3 sensor: 1 VCC, 2 GND, 3 SDA, 4 SCL.</text>
+</svg>
+</body>
+</html>
